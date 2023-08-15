@@ -1,3 +1,3 @@
-* [Architecture Overview][architecture-overview]
+* [Architecture Overview][architectureoverview]
 
-[architecture-overview]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/architecture-overview
+[architectureoverview]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/architecture-overview
