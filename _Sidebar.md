@@ -1,4 +1,4 @@
-* [Home][Home]
+* [Home][home]
 * [Architecture Overview][architecture-overview]
 * [Code Style][code-style]
 
