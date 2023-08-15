@@ -1,5 +1,3 @@
-# Architecture Overview
-
 ## State Management using Model-View-View Model (MVVM)
 
 A software architecture pattern to separate concerns and improve code maintainability. It aims to provide a clear separation between the user interface (View), the data and business logic (ViewModel), and the underlying data models (Model).
