@@ -1,8 +1,3 @@
-# My menu
-* [Home][home]
-* [Technical documentation][techdocs]
-* [User manual][usermanual]
+* [Architecture Overview][home]
 
-[home]: https://github.com/myproject/wiki/Home
-[techdocs]: https://github.com/myproject/wiki/Technical-documentation
-[usermanual]: https://github.com/myproject/wiki/User-manual
+[architecture-overview]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/architecture-overview
