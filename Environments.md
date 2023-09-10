@@ -37,10 +37,46 @@ Below is a sample of a secret file for the development environment:
 
 :exclamation: **<span style="color: red">IMPORTANT</span>**
 
-- The folder `.secrets` is committed to git by default (for testing purposes), you should uncomment last part of the **.gitignore** file to remove it from git.
+- The folder `.secrets` is committed to git by default (for testing purposes). You should **delete** the `.secrets` folder and  **uncomment** last part of the **.gitignore** file to remove it from git. Once you have done this, you can start adding your secrets files locally.
 
 ### Accessing Dart Defines in the Platforms
 
 The Android and iOS native projects are already configured to update their current configurations based on the environment file we will use. For example, the provisioning profile used for running the app on an iPhone device are automatically selected (given that the profile is available in your local machine).
 
-You can access other Dart defines in the native projects by referencing the key directly.
+You can access other Dart defines in the native projects by referencing the key directly. 
+
+An example of this can be found in `ios/Runner/Info.plist`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    ...
+	<key>CFBundleName</key>
+	<string>$(appName)</string>
+    ...
+</dict>
+</plist>
+```
+
+and in `android/app/build.gradle`:
+
+```groovy
+android {
+    ...
+
+    defaultConfig {
+        println "Building $appId$appIdSuffix"
+
+        applicationId appId
+        applicationIdSuffix appIdSuffix
+        minSdkVersion 31
+        targetSdkVersion 34
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+
+        resValue "string", "app_name", appName
+    }
+}
+```

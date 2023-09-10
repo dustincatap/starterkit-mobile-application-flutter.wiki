@@ -9,32 +9,43 @@ Other uses of `build_runner` are:
 - Model classes using [`freezed`](https://pub.dev/packages/freezed)
 - Localization files using [`intl_utils`](https://pub.dev/packages/intl_utils)
 
+## Setup FVM
+
+This project uses [FVM](https://fvm.app) to manage its Flutter SDK versions.
+
+```sh
+# Install the Flutter SDK version specified in .fvm/fvm_config.json
+fvm install
+```
+
+## Run Build Runner
+
 Run the command in the project directory to run the generator once:
 
 ```sh
-flutter packages pub run build_runner build
+fvm dart run build_runner build
 ```
 
 or run the generator when necessary every time a file is edited:
 
 ```sh
-flutter packages pub run build_runner build --watch
+fvm dart run build_runner build --watch
 ```
 
 If there are errors, run this command:
 
 ```sh
-flutter packages pub run build_runner build --delete-conflicting-outputs
+fvm dart run build_runner build --delete-conflicting-outputs
 ```
 
 Run this command for generating localization files:
 
 ```sh
 # Do this once to install intl_utils
-flutter pub global activate intl_utils
+fvm dart pub global activate intl_utils
 
 # Generate files
-flutter pub global run intl_utils:generate
+fvm dart pub global run intl_utils:generate
 ```
 
 A sample of a class using [`json_serializable`](https://pub.dev/packages/json_serializable):
