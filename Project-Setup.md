@@ -16,7 +16,7 @@ Untrack the files under the folder `.secrets` by adding it in your [.gitignore](
 
 Update the contents of `.secrets/dev.json`, and add the other `.json` file for each of your environment.
 
-Read more about setting up your environments [here](environments.md).
+Read more about setting up your environments [here](environments).
 
 
 **Generate code**
