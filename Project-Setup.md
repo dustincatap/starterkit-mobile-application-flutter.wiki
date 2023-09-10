@@ -40,4 +40,4 @@ fvm flutter pub global run intl_utils:generate
 fvm dart run build_runner build --delete-conflicting-outputs
 ```
 
-Read more about code generation [here](../code-generation).
+Read more about code generation [here](code-generation).
