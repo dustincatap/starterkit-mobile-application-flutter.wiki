@@ -4,6 +4,8 @@
 - [Environments](environments)
 - [Architecture Overview][architecture-overview]
 - [Code Style][code-style]
+- [Dependency Injection][dependency-injection]
+- [Reflection][reflection]
 - [Presentation][presentation]
   - [Navigation][navigation]
 
