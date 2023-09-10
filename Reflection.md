@@ -18,4 +18,4 @@ class MyViewModel extends ViewModel {
 }
 ```
 
-Read more about passing parameters through navigation [here](Navigation.md#passing-parameter).
+Read more about passing parameters through navigation [here](navigation.md#passing-parameter).
