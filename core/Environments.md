@@ -11,19 +11,19 @@ Each project should have the following environments:
 
 Under `.secrets` folder, we can find the different variables used for each environments:
 
-![image.png](.attachments/environments.png)
+![image.png](../.attachments/environments.png)
 
 We use [Command Variable](https://marketplace.visualstudio.com/items?itemName=rioj7.command-variable) extension in order to select which environment to run locally. Pressing `F5` will show a picker before debugging the application:
 
-![image.png](.attachments/environments_run.png)
+![image.png](../.attachments/environments_run.png)
 
 Read more about this setup in [this article](https://itnext.io/flutter-3-7-and-a-new-way-of-defining-compile-time-variables-f63db8a4f6e2) and [here](https://medium.com/@dustincatap/app-environments-in-flutter-and-visual-studio-code-fd956daf9802).
 
 ## Secrets File
 
-A specific `.json` file per environment is passed to Flutter's build arguments as [Dart defines](https://dartcode.org/docs/using-dart-define-in-flutter/). Checkout our `.vscode/launch.json` file to see how we pass the environment file to the build arguments.
+A specific `.json` file per environment is passed to Flutter's build arguments as [Dart defines](https://dartcode.org/docs/using-dart-define-in-flutter/). Checkout our [`.vscode/launch.json`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/tree/main/starterkit_app/.vscode/launch.json) file to see how we pass the environment file to the build arguments.
 
-Below is a sample of a secret file for the development environment:
+Below are sample values of a secret file for the development environment:
 
 ```json
 {
@@ -31,13 +31,20 @@ Below is a sample of a secret file for the development environment:
     "appServerUrl": "https://jsonplaceholder.typicode.com/",
     "appId": "com.mycompany.starterkit.app",
     "appIdSuffix": ".dev",
-    "appName": "Starterkit App (Dev)"
+    "appName": "Starterkit App (Dev)",
+    "iOSDevelopmentTeam": "XXXXXXXXXX",
+    "iOSDevelopmentProfile": "Your Development Profile Name",
+    "iOSDistributionProfile": "Your Distribution Profile Name",
+    "iOSExportMethod": "ad-hoc"
 }
 ```
 
 :exclamation: **<span style="color: red">IMPORTANT</span>**
 
-- The folder `.secrets` is committed to git by default (for testing purposes). You should **delete** the `.secrets` folder and  **uncomment** last part of the **.gitignore** file to remove it from git. Once you have done this, you can start adding your secrets files locally.
+- The secrets file should be kept in a secure location that is not accessible to the public. And should be given only to the developers who need it. For CI purposes, the secrets files should be stored in a secure location in the CI server (like GitHub Secrets) and should be re-created for each build depending on the environment.
+- The secrets file are added to this repository by default. Be sure to remove them on yours once you updated the values.
+- For iOS, you need to add the necessary provisioning profiles and signing certificates to your local machine. You also need to supply the correct `iOSDevelopmentTeam` value in the secrets file and in the [`DartDefine-Defaults.xcconfig`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/blob/main/starterkit_app/ios/Flutter/DartDefine-Defaults.xcconfig) file.
+- The secrets file are also used in Fastlane. See [`Fastfile`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/blob/main/starterkit_app/fastlane/Fastfile) for more details.
 
 ### Accessing Dart Defines in the Platforms
 
@@ -45,7 +52,7 @@ The Android and iOS native projects are already configured to update their curre
 
 You can access other Dart defines in the native projects by referencing the key directly. 
 
-An example of this can be found in `ios/Runner/Info.plist`:
+An example of this can be found in iOS' [`Info.plist`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/blob/main/starterkit_app/ios/Runner/Info.plist):
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -60,7 +67,7 @@ An example of this can be found in `ios/Runner/Info.plist`:
 </plist>
 ```
 
-and in `android/app/build.gradle`:
+and in Android's [`build.gradle`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/blob/main/starterkit_app/android/app/build.gradle):
 
 ```groovy
 android {
