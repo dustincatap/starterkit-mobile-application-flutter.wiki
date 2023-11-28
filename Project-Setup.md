@@ -2,26 +2,18 @@
 
 You can use the [`create.sh`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/tree/main/scripts/create.sh) or [`create.ps1`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/tree/main/scripts/create.ps1) scripts which will create a new project. It will clone the repository to the current directory and rename the project for you and the other files based on the configurations you will provide.
 
-```sh
-Usage: <create script file> -n <project_name> -i <app_id>
-  -n, --name      Project name
-  -i, --app-id    App id
-
-create.sh -n "sample_app" -i "com.mycompany.sample.app"
-# or
-create.ps1 -n "sample_app" -i "com.mycompany.sample.app"
-```
-
-<br />
-
 **For Bash**
 Copy the following and execute it in your terminal. Do not forget to add the parameters mentioned above.
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/ERNI-Academy/starterkit-mobile-application-flutter/HEAD/scripts/create.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/ERNI-Academy/starterkit-mobile-application-flutter/HEAD/scripts/create.sh)"
 ```
 
-<br />
+**For PowerShell**
+
+```powershell
+iex ((iwr -useb 'https://raw.githubusercontent.com/ERNI-Academy/starterkit-mobile-application-flutter/HEAD/scripts/create.ps1').Content)
+```
 
 :bulb: **<span style="color: green">NOTE</span>**
 
