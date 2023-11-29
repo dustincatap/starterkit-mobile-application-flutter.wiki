@@ -15,6 +15,23 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/ERNI-Academy/starterkit-
 iex ((iwr -useb 'https://raw.githubusercontent.com/ERNI-Academy/starterkit-mobile-application-flutter/HEAD/scripts/create.ps1').Content)
 ```
 
+After running either script, it will prompt you to enter the project name, app id, and directory where the project will be created. It will print out the app name, app id, and directory where the project will be created. It will also ask you to confirm if you want to continue.
+
+```sh
+Running this script will create a new project based on the starterkit.
+It will clone the starterkit-mobile-application-flutter repository to the current directory and rename the project.
+You will be prompted to enter the project name, app id, and directory where the project will be created.
+Enter project name: sample
+Enter app id: com.sample.app
+Enter directory where the project will be created: $HOME\repos # ~/repos for Linux/Mac
+Project name: sample
+Project repo name: sample
+Project Directory: C:\Users\your-name\repos\sample # or /Users/your-name/repos/sample for Mac and /home/your-name/repos/sample for Linux
+App id: com.sample.app
+App name: Sample
+Are you sure you want to continue? (y/n):
+```
+
 :bulb: **<span style="color: green">NOTE</span>**
 
 - The script will check if you already have [FVM](https://fvm.app) installed.
@@ -38,11 +55,8 @@ fvm install
 # Run this command if appropriate
 fvm flutter pub get
 
-# Run this command one time
-fvm flutter pub global activate intl_utils
-
 # Run this command to generate localization files
-fvm flutter pub global run intl_utils:generate
+fvm dart run intl_utils:generate
 
 # Run this command whenever you use build_runner
 fvm dart run build_runner build --delete-conflicting-outputs
