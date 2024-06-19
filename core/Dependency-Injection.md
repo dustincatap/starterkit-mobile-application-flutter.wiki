@@ -59,6 +59,6 @@ Future<void> main() async {
 
   // resolve
   final appLogger = ServiceLocator.instance<AppLogger>();
-  await appLogger.init();
+  appLogger.log('Hello World');
 }
 ```

@@ -39,8 +39,8 @@ import 'package:test/test.dart';
 
 import 'main_view_model_test.mocks.dart';
 
-@GenerateNiceMocks(<MockSpec<Object>>[
-  MockSpec<UriHandler>()
+@GenerateNiceMocks([
+  MockSpec<UriHandler>(),
 ])
 void main() {
   group(MainViewModel, () {
@@ -78,12 +78,6 @@ void main() {
 :bulb: **<span style="color: green">TIP</span>**
 
 - Use the snippet shortcut `gtest` to create a test file similar above.
-
-## Running Database Tests
-
-- In order to run tests that uses database, download the latest [Isar Release Binaries](https://github.com/isar/isar/releases/tag/4.0.0-dev.14) that matches your current platform that you are running the test.
-- Rename the binaries to `isar.dll` for Windows, `isar.dylib` for MacOS, and `isar.so` for Linux.
-- Put the binaries in the `starterkit_app/test/assets` folder.
 
 ## Code Coverage
 

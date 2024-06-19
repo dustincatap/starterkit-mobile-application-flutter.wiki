@@ -20,7 +20,10 @@ ERNI Academy mobile boilerplate to start a cross-platform Flutter mobile applica
 - Latest version on stable channel.
 
 **Dart**
-- v3.2.0+
+- v3.3.0+ (available with Flutter)
+
+**Flutter Version Manager**
+- [Download FVM](https://fvm.app/)
 
 **Visual Studio Code**
 - [Download Visual Studio Code](https://code.visualstudio.com/download)

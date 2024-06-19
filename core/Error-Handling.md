@@ -58,7 +58,7 @@ Future<Result<PostEntity>> execute(int id) async {
 The caller can then handle the result as follows:
 
 ```dart
-final Result<PostEntity> getPostResult = await _getPostUseCase.execute(postId);
+final Result<PostEntity> getPostResult = await _postQueryService.getPost(postId);
 
 switch (getPostResult) {
   case Success<PostEntity>():

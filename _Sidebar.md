@@ -10,7 +10,6 @@
 [dependency-injection]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/dependency-injection
 [environments]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/environments
 [navigation]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/navigation
-[reflection]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/reflection
 [error-handling]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/error-handling
 
 <!-- PRESENTATION -->
@@ -23,12 +22,12 @@
 [data-objects]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/data-objects
 [data-contracts]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/data-contracts
 [mappers]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/mappers
-[repositories]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/repositories
-[use-cases]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/use-cases
+[services]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/services
 
 <!-- DATA -->
 [apis]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/apis
 [database]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/database
+[repositories]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/repositories
 
 - [Home][home]
 - [Project Setup](project-setup)
@@ -36,7 +35,6 @@
 - [Architecture Overview][architecture-overview]
 - [Core][dependency-injection]
   - [Dependency Injection][dependency-injection]
-  - [Reflection][reflection]
   - [Environments][environments]
   - [Navigation][navigation]
   - [Error Handling][error-handling]
@@ -50,10 +48,10 @@
     - [Data Objects][data-objects]
     - [Data Contracts][data-contracts]
   - [Mappers][mappers]
-  - [Repositories][repositories]
-  - [Use Cases][use-cases]
+  - [Services][services]
 - [Data][database]
   - [Database][database]
   - [APIs][apis]
+  - [Repositories][repositories]
 - [Resource Management][resource-management]
 - [Testing][testing]

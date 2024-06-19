@@ -6,9 +6,8 @@ We'll use [`build_runner`](https://pub.dev/packages/build_runner) to generate th
 - Mapper classes using [`auto_mappr`](https://pub.dev/packages/auto_mappr)
 - Localization files using [`intl_utils`](https://pub.dev/packages/intl_utils)
 - Mocks in tests using [`mockito`](https://pub.dev/packages/mockito)
-- Database schema using [`isar`](https://pub.dev/packages/isar)
+- Database ORM using [`drift`](https://pub.dev/packages/drift)
 - API clients using [`retrofit`](https://pub.dev/packages/retrofit)
-- Reflection capabilities using [`reflectable`](https://pub.dev/packages/reflectable)
 - Routing and navigation using [`auto_route`](https://pub.dev/packages/auto_route)
 
 ## Setup FVM
@@ -43,11 +42,8 @@ fvm dart run build_runner build --delete-conflicting-outputs
 Run this command for generating localization files:
 
 ```sh
-# Do this once to install intl_utils
-fvm dart pub global activate intl_utils
-
 # Generate files
-fvm dart pub global run intl_utils:generate
+fvm dart run intl_utils:generate
 ```
 
 A sample of a class using [`json_serializable`](https://pub.dev/packages/json_serializable):

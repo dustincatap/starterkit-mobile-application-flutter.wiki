@@ -49,7 +49,7 @@ Read more about setting up your environments [here](environments).
 Run the following commands to generate code. Note that this project uses [FVM](https://fvm.app) to manage its Flutter SDK versions.
 
 ```sh
-# Install the Flutter SDK version specified in .fvm/fvm_config.json
+# Install the Flutter SDK version specified in .fvmrc
 fvm install
 
 # Run this command if appropriate
@@ -68,3 +68,4 @@ Read more about code generation [here](code-generation).
 
 - Be sure to open the Flutter project (i.e. `starterkit_app`) in VSCode, and not the root directory of the repository. This is because the `.vscode` folder is configured with additional settings such as launch configurations, code snippets, and project-scoped settings.
 - The same goes when running `fvm flutter <command>`, be sure to run it in the Flutter project directory.
+- Do not use the `flutter` or `dart` command directly. Always use `fvm flutter` or `fvm dart` to ensure that the correct Flutter SDK version is used.

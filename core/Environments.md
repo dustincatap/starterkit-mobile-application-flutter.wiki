@@ -70,20 +70,37 @@ An example of this can be found in iOS' [`Info.plist`](https://github.com/ERNI-A
 and in Android's [`build.gradle`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/blob/main/starterkit_app/android/app/build.gradle):
 
 ```groovy
+def dartDefines = [:]
+if (project.hasProperty('dart-defines')) {
+    // Decode dart-defines, which are comma-separated and encoded in Base64, and store them in a variable.
+    dartDefines = dartDefines + project.property('dart-defines')
+            .split(',')
+            .collectEntries { entry ->
+                def pair = new String(entry.decodeBase64(), 'UTF-8').split('=')
+                [(pair.first()): pair.last()]
+            }
+}
+
+def appIdSuffix = dartDefines.appIdSuffix != 'appIdSuffix' ? dartDefines.appIdSuffix : ''
+def appIdComplete = "${dartDefines.appId}${appIdSuffix}" 
+println "Building: ${dartDefines.appName} (${appIdComplete}) for ${dartDefines.appEnvironment} environment"
+
 android {
     ...
 
     defaultConfig {
-        println "Building $appId$appIdSuffix"
+        println "Building $appIdComplete"
 
-        applicationId appId
-        applicationIdSuffix appIdSuffix
+        applicationId $appIdComplete
+        if (appIdSuffix?.trim()) {
+            applicationIdSuffix appIdSuffix
+        }
         minSdkVersion 31
         targetSdkVersion 34
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
 
-        resValue "string", "app_name", appName
+        resValue "string", "app_name", "${dartDefines.appName}"
     }
 }
 ```

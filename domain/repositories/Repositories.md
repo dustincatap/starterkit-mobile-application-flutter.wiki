@@ -3,25 +3,13 @@ The purpose of a repository is to abstract the data access layer, providing a cl
 For example, the following repository interface defines a method for getting a post by its ID:
 
 ```dart
-// Domain Layer
-
-abstract interface class PostRepository {
-  Future<PostEntity> getPost(int id);
-}
-```
-
-Then implementation would look something like this:
-
-```dart
-// Data Layer
-
-class PostRepositoryImpl implements PostRepository {
+class PostRepository {
   final PostRemoteDataSource _postRemoteDataSource;
   final PostLocalDataSource _postLocalDataSource;
   final PostMapper _postMapper;
   final ConnectivityService _connectivityService;
 
-  PostRepositoryImpl(
+  PostRepository(
     this._postRemoteDataSource,
     this._postLocalDataSource,
     this._postMapper,

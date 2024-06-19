@@ -1,0 +1,24 @@
+// Workspace-specific code snippets
+{
+    "Tip": {
+        "prefix": "tip",
+        "body": [
+            ":bulb: **<span style=\"color: green\">TIP</span>**",
+        ],
+        "description": "Tip"
+    },
+    "Avoid": {
+        "prefix": "avoid",
+        "body": [
+            ":warning: **<span style=\"color: orange\">AVOID</span>**",
+        ],
+        "description": "Avoid"
+    },
+    "Important": {
+        "prefix": "important",
+        "body": [
+            ":exclamation: **<span style=\"color: red\">IMPORTANT</span>**",
+        ],
+        "description": "Important"
+    },
+}

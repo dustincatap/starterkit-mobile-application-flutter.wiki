@@ -2,63 +2,73 @@ View Models contains the state of your view.
 
 ```dart
 @injectable
-class SplashViewModel extends ViewModel implements Initializable, FirstRenderable {
-  @override
-  Future<void> onInitialize() async {
-    // your initialization logic after the view model was created
-  }
+class HomeViewModel extends ViewModel {
+  final ValueNotifier<int> _count = ValueNotifier(0);
 
-  @override
-  Future<void> onFirstRender() async {
-    // your initialization logic after the first frame has rendered
-  }
+  ValueListenable<int> get count => _count;
+
+  void increment() => _count.value++;
 }
 ```
 
-- The `ViewModel` class inherits from `ChangeNotifier`.
-- A new instance is returned always whenever we resolve a view model.
-- To know how to extract parameters passed during navigation, read about it [here](navigation).
+## Initialization and Disposal
 
-<div style="">
+You can implement the following interfaces to perform initialization and disposal logic in your view model.
 
-:bulb: **<span style="color: green">TIP</span>**
+### Initializable
 
-- Use the snippet shortcut `vm` to create a view model class.
-
-</div>
-
-:warning: **<span style="color: orange">AVOID</span>**
-
-- You can call `notifyListeners` and this will trigger a rebuild of the whole UI. This is equivalent of calling `setState` when using a `StatefulWidget`.
-
-Use `notifyListeners` sparingly and only in situations where you really need it.
+Implement the interface `Initializable`, which provides the `onInitialize` method. This method is called after the view model is created.
 
 ```dart
 @injectable
-class SplashViewModel extends ViewModel implements Initializable {
-  bool isInitialized = false;
-  
+class HomeViewModel implements Initializable {
   @override
-  Future<void> onInitialize() async {
-    isInitialized = true;
-    notifyListeners();
+  Future<void> onInitialize(Object? args) async {
+    // perform initialization logic here
   }
 }
 ```
 
-Read more about the project's state management approach [here](state-management).
+- `args` is an optional parameter that can be passed when navigating. To know how to extract parameters passed during navigation, read about it [here](navigation).
 
-## Lifecycle
+:exclamation: **<span style="color: red">IMPORTANT</span>**
 
-- When mixing-in `Initializable`, `onInitialize` is called when the view model was first initialized.
-- When mixing-in `FirsRenderable`, `onFirstRender` is called when the view of the view model has rendered its first frame.
-- `dispose` is called whenever the view to which this view model is attached to is removed from the tree.
+- `onInitialize` is marked as `Future<void>`, so you can perform asynchronous operations for initialization. But this method is `unawaited` when called from the `ViewModelBuilder` or `AutoViewModelBuilder`. This means that the UI will not wait for the initialization to complete before rendering. Be sure to handle such cases.
 
-:bulb: **<span style="color: green">TIP</span>**
 
-- Use the snippet shortcut `initVm` for overriding `onInitialize`, and `dis` for `dispose`.
+### FirstRenderable
 
-## Observing App Lifecycle
+Implement the interface `FirstRenderable`, which provides the `onFirstRender` method. This method is called after the view model is created and the view is rendered for the first time.
+
+```dart
+@injectable
+class HomeViewModel implements FirstRenderable {
+  @override
+  Future<void> onFirstRender() {
+    // perform logic here
+  }
+}
+```
+
+### Disposable
+
+Implement the interface `Disposable`, which provides the `dispose` method. This method is called when the view of the view model is removed from the widget tree.
+
+```dart
+@injectable
+class HomeViewModel implements Disposable {
+  @override
+  void dispose() {
+    // perform disposal logic here
+  }
+}
+```
+
+## Observer Mixins
+
+You can observe app lifecycle changes and route changes by mixing in the following observer mixins.
+
+### AppLifecycleAwareMixin
 
 You can mix `AppLifeCycleAwareMixin` to your `ViewModel` class. It implements the [`WidgetsBindingObserver`](https://api.flutter.dev/flutter/widgets/WidgetsBindingObserver-class.html).
 
@@ -96,7 +106,7 @@ Future<void> onAppHidden() {
 }
 ```
 
-## Observing Route Changes
+### RouteAwareMixin
 
 You can mix `RouteAwareMixin` to your `ViewModel` class. It implements the [`RouteAware`](https://api.flutter.dev/flutter/widgets/RouteAware-class.html).
 

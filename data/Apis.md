@@ -18,18 +18,20 @@ part 'post_api.g.dart';
 @RestApi()
 abstract interface class PostApi {
   @factoryMethod
-  factory PostApi(DioProvider dioProvider) => _PostApi(dioProvider.create<PostApi>());
+  factory PostApi(Dio dio) = _PostApi;
 
   @GET('/posts')
   Future<List<PostDataContract>> getPosts();
+
+  @GET('/posts/{id}')
+  Future<PostDataContract> getPost(@Path('id') int id);
 }
 
 ```
 - We can annotate the methods according to the HTTP method they will perform (i.e. `GET` or `POST`).
-- The `@AuthHeader` annotates the parameter that will be passed as the request's authorization header.
-- The `@Body` annotates the parameter that will be passed as the request's body.
+- `@Path` is used to specify the path parameter in the URL.
 - `@lazySingleton` is used to register the class in the dependency injection container as a single instance every time it is resolved.
-- `DioProvider` is a class that provides a `Dio` instance with the necessary configurations for the API calls. This also sets the base URL for the API calls.
+- A `Dio` instance is passed, with the necessary configurations for the API calls. This also sets the base URL for the API calls.
 
 :bulb: **<span style="color: green">TIP</span>**
 

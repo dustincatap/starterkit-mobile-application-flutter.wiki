@@ -14,32 +14,34 @@ class HomeViewModel extends ViewModel {
 
   void increment() => _count.value++;
 }
-
 ```
 
 And your view:
 
 ```dart
-class HomeView extends StatelessWidget with ViewMixin<HomeViewModel> {
-  const HomeView({super.key});
+class HomeView extends StatelessWidget {
+  final HomeViewModel _viewModel = HomeViewModel();
+
+  HomeView({super.key});
 
   @override
-  Widget buildView(BuildContext context, HomeViewModel viewModel) {
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Home')),
       body: ValueListenableBuilder<int>(
-        valueListenable: viewModel.count,
+        valueListenable: _viewModel.count,
         builder: (context, count, child) {
           return Text('Count value: $count');
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: viewModel.increment,
+        onPressed: _viewModel.increment,
         child: const Icon(Icons.add),
       ),
     );
   }
 }
+
 ```
 
 Calling `HomeViewModel.increment()` will notify our view to update the `Text` widget.
