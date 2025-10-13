@@ -21,7 +21,7 @@ Read more about this setup in [this article](https://itnext.io/flutter-3-7-and-a
 
 ## Secrets File
 
-A specific `.json` file per environment is passed to Flutter's build arguments as [Dart defines](https://dartcode.org/docs/using-dart-define-in-flutter/). Checkout our [`.vscode/launch.json`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/tree/main/starterkit_app/.vscode/launch.json) file to see how we pass the environment file to the build arguments.
+A specific `.json` file per environment is passed to Flutter's build arguments as [Dart defines](https://dartcode.org/docs/using-dart-define-in-flutter/). Checkout our [`.vscode/launch.json`](https://github.com/dustincatap/starterkit-mobile-application-flutter/tree/main/starterkit_app/.vscode/launch.json) file to see how we pass the environment file to the build arguments.
 
 Below are sample values of a secret file for the development environment:
 
@@ -43,8 +43,8 @@ Below are sample values of a secret file for the development environment:
 
 - The secrets file should be kept in a secure location that is not accessible to the public. And should be given only to the developers who need it. For CI purposes, the secrets files should be stored in a secure location in the CI server (like GitHub Secrets) and should be re-created for each build depending on the environment.
 - The secrets file are added to this repository by default. Be sure to remove them on yours once you updated the values.
-- For iOS, you need to add the necessary provisioning profiles and signing certificates to your local machine. You also need to supply the correct `iOSDevelopmentTeam` value in the secrets file and in the [`DartDefine-Defaults.xcconfig`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/blob/main/starterkit_app/ios/Flutter/DartDefine-Defaults.xcconfig) file.
-- The secrets file are also used in Fastlane. See [`Fastfile`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/blob/main/starterkit_app/fastlane/Fastfile) for more details.
+- For iOS, you need to add the necessary provisioning profiles and signing certificates to your local machine. You also need to supply the correct `iOSDevelopmentTeam` value in the secrets file and in the [`DartDefine-Defaults.xcconfig`](https://github.com/dustincatap/starterkit-mobile-application-flutter/blob/main/starterkit_app/ios/Flutter/DartDefine-Defaults.xcconfig) file.
+- The secrets file are also used in Fastlane. See [`Fastfile`](https://github.com/dustincatap/starterkit-mobile-application-flutter/blob/main/starterkit_app/fastlane/Fastfile) for more details.
 
 ### Accessing Dart Defines in the Platforms
 
@@ -52,7 +52,7 @@ The Android and iOS native projects are already configured to update their curre
 
 You can access other Dart defines in the native projects by referencing the key directly. 
 
-An example of this can be found in iOS' [`Info.plist`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/blob/main/starterkit_app/ios/Runner/Info.plist):
+An example of this can be found in iOS' [`Info.plist`](https://github.com/dustincatap/starterkit-mobile-application-flutter/blob/main/starterkit_app/ios/Runner/Info.plist):
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -67,7 +67,7 @@ An example of this can be found in iOS' [`Info.plist`](https://github.com/ERNI-A
 </plist>
 ```
 
-and in Android's [`build.gradle`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/blob/main/starterkit_app/android/app/build.gradle):
+and in Android's [`build.gradle`](https://github.com/dustincatap/starterkit-mobile-application-flutter/blob/main/starterkit_app/android/app/build.gradle):
 
 ```groovy
 def dartDefines = [:]

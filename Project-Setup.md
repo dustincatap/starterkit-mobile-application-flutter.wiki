@@ -1,18 +1,18 @@
 ## Create your project
 
-You can use the [`create.sh`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/tree/main/scripts/create.sh) or [`create.ps1`](https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/tree/main/scripts/create.ps1) scripts which will create a new project. It will clone the repository to the current directory and rename the project for you and the other files based on the configurations you will provide.
+You can use the [`create.sh`](https://github.com/dustincatap/starterkit-mobile-application-flutter/tree/main/scripts/create.sh) or [`create.ps1`](https://github.com/dustincatap/starterkit-mobile-application-flutter/tree/main/scripts/create.ps1) scripts which will create a new project. It will clone the repository to the current directory and rename the project for you and the other files based on the configurations you will provide.
 
 **For Bash**
 Copy the following and execute it in your terminal. Do not forget to add the parameters mentioned above.
 
 ```sh
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/ERNI-Academy/starterkit-mobile-application-flutter/HEAD/scripts/create.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/dustincatap/starterkit-mobile-application-flutter/HEAD/scripts/create.sh)"
 ```
 
 **For PowerShell**
 
 ```powershell
-iex ((iwr -useb 'https://raw.githubusercontent.com/ERNI-Academy/starterkit-mobile-application-flutter/HEAD/scripts/create.ps1').Content)
+iex ((iwr -useb 'https://raw.githubusercontent.com/dustincatap/starterkit-mobile-application-flutter/HEAD/scripts/create.ps1').Content)
 ```
 
 After running either script, it will prompt you to enter the project name, app id, and directory where the project will be created. It will print out the app name, app id, and directory where the project will be created. It will also ask you to confirm if you want to continue.

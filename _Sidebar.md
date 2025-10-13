@@ -1,33 +1,33 @@
 <!-- TOP LEVEL -->
-[architecture-overview]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/architecture-overview
-[code-generation]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/code-generation
-[home]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki
-[project-setup]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/project-setup
-[resource-management]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/resource-management
-[testing]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/testing
+[architecture-overview]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/architecture-overview
+[code-generation]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/code-generation
+[home]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki
+[project-setup]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/project-setup
+[resource-management]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/resource-management
+[testing]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/testing
 
 <!-- CORE -->
-[dependency-injection]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/dependency-injection
-[environments]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/environments
-[navigation]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/navigation
-[error-handling]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/error-handling
+[dependency-injection]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/dependency-injection
+[environments]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/environments
+[navigation]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/navigation
+[error-handling]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/error-handling
 
 <!-- PRESENTATION -->
-[state-management]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/state-management
-[view-models]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/view-models
-[views]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/views
+[state-management]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/state-management
+[view-models]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/view-models
+[views]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/views
 
 <!-- DOMAIN -->
-[entities]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/entities
-[data-objects]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/data-objects
-[data-contracts]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/data-contracts
-[mappers]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/mappers
-[services]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/services
+[entities]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/entities
+[data-objects]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/data-objects
+[data-contracts]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/data-contracts
+[mappers]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/mappers
+[services]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/services
 
 <!-- DATA -->
-[apis]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/apis
-[database]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/database
-[repositories]: https://github.com/ERNI-Academy/starterkit-mobile-application-flutter/wiki/repositories
+[apis]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/apis
+[database]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/database
+[repositories]: https://github.com/dustincatap/starterkit-mobile-application-flutter/wiki/repositories
 
 - [Home][home]
 - [Project Setup](project-setup)

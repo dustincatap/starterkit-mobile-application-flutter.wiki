@@ -5,7 +5,7 @@ Given that you have the following folder structure:
 ```
 - assets
   - graphics
-    - ic_erni_logo.png
+    - ic_logo.png
 - lib
 ```
 
