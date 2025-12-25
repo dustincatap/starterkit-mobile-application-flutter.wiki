@@ -13,7 +13,7 @@ Registration is called before running the application, as show here in our `main
 ```dart
 void main() {
   ...
-  ServiceLocator.registerDependencies();
+  ServiceRegistrar.registerDependencies();
   ...
 }
 ```
@@ -50,15 +50,15 @@ class AppLoggerImpl implements AppLogger {
 }
 ```
 
-You can resolve a dependency using the `ServiceLocator.instance`:
+You can resolve a dependency using the `ServiceLocator.get()`:
 
 ```dart
 Future<void> main() async {
   // register first
-  ServiceLocator.registerDependencies();
+  ServiceRegistrar.registerDependencies();
 
   // resolve
-  final appLogger = ServiceLocator.instance<AppLogger>();
+  final appLogger = ServiceLocator.get<AppLogger>();
   appLogger.log('Hello World');
 }
 ```

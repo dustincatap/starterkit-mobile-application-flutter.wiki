@@ -57,4 +57,4 @@ class PostLocalDataSource extends BaseLocalDataSource<AppDatabase, PostDataTable
 - `BaseLocalDataSource` is a base class that implements `LocalDataSource`. It is responsible for opening the database and executing transactions.
 - `PostDataTable` is the schema of the table in the database.
 - `PostDataObject` is generated after running the `build_runner`. This is the class that represents the table in the database.
-- It is important that we only implement `LocalDataSource<PostDataObject>` to `PostLocalDataSource`. This will hide the unecessary implementation details of `IsarLocalDataSource` to the consumers of `PostLocalDataSource`.
+- It is important that we only implement `LocalDataSource<PostDataObject>` to `PostLocalDataSource`. This will hide the unnecessary implementation details of `BaseLocalDataSource` to the consumers of `PostLocalDataSource`.

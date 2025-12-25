@@ -1,32 +1,83 @@
-Use cases typically refer to the specific functionalities or features that an application provides to its users. These use cases are often implemented as distinct components or classes within the application.
+Services encapsulate the business logic and orchestrate operations across different data sources. They coordinate between repositories, APIs, and other services to fulfill specific functionalities within a feature.
 
-For example, we need to get the details of a post. We can create a `GetPostUseCase`:
+## Service Responsibilities
+
+A service typically:
+- Orchestrates data fetching from multiple sources (remote APIs and local databases)
+- Implements caching strategies
+- Handles connectivity checks before making network requests
+- Transforms data between layers using mapping extensions
+- Logs operations and errors
+- Returns results using the `Result` pattern
+- Maintains no state (should be stateless)
+
+## Example: PostService
+
+For example, here's a service that manages post data:
 
 ```dart
-abstract interface class GetPostUseCase {
-  Future<Result<PostEntity>> execute(int id);
-}
-
-@Injectable(as: GetPostUseCase)
-class GetPostUseCaseImpl implements GetPostUseCase {
+@lazySingleton
+class PostService {
+  final Logger _logger;
+  final PostApi _postApi;
   final PostRepository _postRepository;
+  final ConnectivityService _connectivityService;
 
-  GetPostUseCaseImpl(this._postRepository);
+  PostService(
+    this._logger,
+    this._postApi,
+    this._postRepository,
+    this._connectivityService,
+  ) {
+    _logger.logFor<PostService>();
+  }
 
-  @override
-  Future<Result<PostEntity>> execute(int id) async {
+  Future<Result<PostEntity>> getPost(int postId) async {
     try {
-      final PostEntity post = await _postRepository.getPost(id);
+      _logger.log(LogLevel.info, 'Getting post with ID: $postId');
 
-      return Success<PostEntity>(post);
+      final bool isConnected = await _connectivityService.isConnected();
+
+      if (isConnected) {
+        final PostDataContract contract = await _postApi.getPost(postId);
+        final PostDataObject dataObject = contract.toDataObject();
+        await _postRepository.deletePost(dataObject.postId);
+        await _postRepository.addOrUpdate(dataObject);
+      }
+
+      final PostDataObject? dataObject = await _postRepository.getPost(postId);
+
+      if (dataObject == null) {
+        return const Failure<PostEntity>(GetPostException('Post not found'));
+      }
+
+      final PostEntity entity = dataObject.toEntity();
+
+      return Success<PostEntity>(entity);
     } catch (e, st) {
-      return Failure<PostEntity>(Exception(e), st);
+      _logger.log(LogLevel.error, 'Error getting post', e, st);
+      return Failure<PostEntity>(GetPostException('Error getting post', e, st));
     }
   }
 }
 ```
 
-- We have a `GetPostUseCase` interface that defines a method for getting a post by its ID.
-- We use `Result` to handle the success and failure of the operation of a use case.
-- Use cases are reusable, thus they can also be used in other use cases.
-- Use cases should not have any state or mutable properties.
+## Key Points
+
+- **`@lazySingleton`** registers the service as a singleton in the dependency injection container
+- **Connectivity check**: The service checks if the device is connected before making API calls
+- **Cache-first strategy**: If online, fetch from API and update local cache; always return from local cache
+- **Result pattern**: Use `Result<T>` to handle success (`Success<T>`) and failure (`Failure<T>`) scenarios
+- **Error handling**: Catch exceptions, log them, and return a `Failure` with a domain-specific exception
+- **Logging**: Use the `Logger` to track operations and errors for debugging
+- **Mapping**: Use extension methods to convert between data contracts, data objects, and entities
+
+## Service vs Repository vs API
+
+- **API**: Defines network endpoints and handles HTTP requests/responses (remote data source)
+- **Repository**: Directly accesses a single data source (local database)
+- **Service**: Orchestrates APIs, repositories, and other services to implement business logic
+
+The data flow is typically: View Model → Service → Repository/API → Data Source. Services coordinate between multiple data sources while repositories and APIs each handle a single data source.
+
+Services are called by view models to perform domain operations, while repositories and APIs are called by services to access data sources.

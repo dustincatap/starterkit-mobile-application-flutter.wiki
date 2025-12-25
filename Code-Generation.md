@@ -3,7 +3,6 @@ We'll use [`build_runner`](https://pub.dev/packages/build_runner) to generate th
 - Dependency injection using [`injectable`](https://pub.dev/packages/injectable)
 - JSON serialization/deserialization using [`json_serializable`](https://pub.dev/packages/json_serializable)
 - Resource management using [`flutter_gen`](https://pub.dev/packages/flutter_gen)
-- Mapper classes using [`auto_mappr`](https://pub.dev/packages/auto_mappr)
 - Localization files using [`intl_utils`](https://pub.dev/packages/intl_utils)
 - Mocks in tests using [`mockito`](https://pub.dev/packages/mockito)
 - Database ORM using [`drift`](https://pub.dev/packages/drift)
@@ -15,7 +14,7 @@ We'll use [`build_runner`](https://pub.dev/packages/build_runner) to generate th
 This project uses [FVM](https://fvm.app) to manage its Flutter SDK versions. You need to install it first before you can run any `flutter` or `dart` commands.
 
 ```sh
-# Install the Flutter SDK version specified in .fvm/fvm_config.json
+# Install the Flutter SDK version specified in .fvmrc
 fvm install
 ```
 
