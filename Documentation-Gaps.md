@@ -71,7 +71,7 @@ While Views.md mentions ViewModelBuilder, missing details about:
 - How to use `Il8n` class for internationalization
 - Adding new translation keys
 - Supporting multiple languages
-- Generated localization workflow with `intl_utils`
+- Generated localization workflow with Flutter's `gen-l10n`
 - ARB file structure and management
 - Parameters and pluralization
 - Best practices and common patterns

@@ -1,9 +1,9 @@
-We'll use [`build_runner`](https://pub.dev/packages/build_runner) to generate the code for:
+We'll use [`build_runner`](https://pub.dev/packages/build_runner) and Flutter's built-in localization generator to generate the code for:
 
 - Dependency injection using [`injectable`](https://pub.dev/packages/injectable)
 - JSON serialization/deserialization using [`json_serializable`](https://pub.dev/packages/json_serializable)
 - Resource management using [`flutter_gen`](https://pub.dev/packages/flutter_gen)
-- Localization files using [`intl_utils`](https://pub.dev/packages/intl_utils)
+- Localization files using Flutter's [`gen-l10n`](https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization) (not `build_runner`; see [Localization](Localization.md))
 - Mocks in tests using [`mockito`](https://pub.dev/packages/mockito)
 - Database ORM using [`drift`](https://pub.dev/packages/drift)
 - API clients using [`retrofit`](https://pub.dev/packages/retrofit)
@@ -41,8 +41,8 @@ fvm dart run build_runner build --delete-conflicting-outputs
 Run this command for generating localization files:
 
 ```sh
-# Generate files
-fvm dart run intl_utils:generate
+# Generate files (also done by `fvm flutter pub get`)
+fvm flutter gen-l10n
 ```
 
 A sample of a class using [`json_serializable`](https://pub.dev/packages/json_serializable):

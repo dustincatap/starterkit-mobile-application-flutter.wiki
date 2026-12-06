@@ -153,7 +153,7 @@ Future<void> main() async {
   await runZonedGuarded(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
-      await Il8n.load(const Locale('en'));
+      await Localization.load(const Locale('en'));
       runApp(const App());
     },
     (Object ex, StackTrace st) => zoneLogger.log(LogLevel.error, 'Unhandled error', ex, st),

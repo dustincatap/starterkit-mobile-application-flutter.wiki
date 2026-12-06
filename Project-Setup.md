@@ -55,8 +55,8 @@ fvm install
 # Run this command if appropriate
 fvm flutter pub get
 
-# Run this command to generate localization files
-fvm dart run intl_utils:generate
+# Run this command to generate localization files (also done by `flutter pub get`)
+fvm flutter gen-l10n
 
 # Run this command whenever you use build_runner
 fvm dart run build_runner build --delete-conflicting-outputs
